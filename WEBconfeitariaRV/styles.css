@@ -1,0 +1,104 @@
+
+/* Moranguinho Futurista - styles.css */
+
+:root{
+  --bg: #fff8fb;
+  --pink-100: #ffd9e8;
+  --pink-300: #ff82b2;
+  --pink-500: #ff3b7a;
+  --red: #e11d48;
+  --green: #8be89b;
+  --white: #ffffff;
+  --glass: rgba(255,255,255,0.55);
+  --glass-2: rgba(255,255,255,0.28);
+  --text: #2a2430;
+  --muted: #6b5b6b;
+  --shadow: 0 12px 30px rgba(255,59,122,0.08);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;background:linear-gradient(180deg,var(--bg),#fff);color:var(--text);-webkit-font-smoothing:antialiased}
+
+.scene{min-height:100vh;display:flex;flex-direction:column}
+
+/* Container */
+.container{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* NAV */
+.nav{padding:18px 0;position:sticky;top:0;background:transparent;z-index:50}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--pink-300),var(--pink-500));display:flex;align-items:center;justify-content:center;color:var(--white);font-weight:800;box-shadow:0 8px 30px rgba(255,59,122,0.18)}
+.titles .name{font-weight:800;color:var(--pink-500);letter-spacing:0.2px}
+.titles .tag{font-size:12px;color:var(--muted)}
+
+/* Menu */
+.menu a{margin-left:18px;text-decoration:none;color:var(--text);font-weight:700;padding:6px 10px;border-radius:10px;transition:all .28s}
+.menu a:hover{background:var(--glass);transform:translateY(-3px)}
+
+/* HERO */
+.hero{padding:60px 0;position:relative;overflow:visible}
+.hero-grid{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center}
+
+/* Glass cards */
+.glass{background:var(--glass);backdrop-filter: blur(8px);border-radius:16px;padding:22px;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,0.5)}
+
+.hero-card h1{margin:0;font-size:34px;color:var(--pink-500);text-shadow:0 6px 18px rgba(255,59,122,0.08)}
+.subtitle-hero{margin-top:8px;font-weight:700;color:var(--pink-300)}
+.lead{color:var(--muted);line-height:1.6;margin-top:12px}
+
+/* Buttons */
+.btn{display:inline-block;padding:10px 16px;border-radius:12px;text-decoration:none;font-weight:800;cursor:pointer;transition:transform .24s,box-shadow .24s}
+.btn-primary{background:linear-gradient(90deg,var(--pink-300),var(--pink-500));color:white;box-shadow:0 12px 30px rgba(255,59,122,0.16)}
+.btn-primary:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(255,59,122,0.18)}
+.btn-ghost{background:transparent;border:2px dashed rgba(255,59,122,0.12);color:var(--pink-500)}
+
+/* Visual */
+.visual{display:flex;flex-direction:column;gap:18px;align-items:center}
+.morph{width:320px;height:320px;border-radius:28px;background:linear-gradient(135deg,var(--pink-300),var(--pink-500));display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 30px 80px rgba(255,59,122,0.14);transform:rotate(-6deg);animation:float 6s ease-in-out infinite}
+.morph .berry{font-size:78px;color:white;font-weight:900;filter:drop-shadow(0 18px 36px rgba(255,59,122,0.18))}
+
+/* floating small card */
+.floating-card.small{width:220px;position:relative;transform:translateY(-40px);animation:float 4s ease-in-out infinite;}
+
+/* Particles */
+.particle-layer{position:absolute;left:0;right:0;top:0;height:100%;pointer-events:none;overflow:hidden}
+.p{position:absolute;border-radius:50%;opacity:.9;mix-blend-mode:screen}
+.p1{width:26px;height:26px;background:linear-gradient(90deg,var(--pink-100),var(--pink-300));left:12%;top:18%;animation:drift 10s linear infinite}
+.p2{width:18px;height:18px;background:linear-gradient(90deg,#fff6f9,var(--green));left:45%;top:12%;animation:drift 12s linear infinite}
+.p3{width:40px;height:40px;background:linear-gradient(90deg,var(--pink-300),#fff);left:78%;top:26%;animation:drift 14s linear infinite}
+.p4{width:12px;height:12px;background:linear-gradient(90deg,var(--pink-500),var(--red));left:22%;top:62%;animation:drift 11s linear infinite}
+.p5{width:20px;height:20px;background:linear-gradient(90deg,var(--green),#fff);left:62%;top:72%;animation:drift 13s linear infinite}
+.p6{width:14px;height:14px;background:linear-gradient(90deg,var(--pink-100),var(--pink-500));left:88%;top:58%;animation:drift 9s linear infinite}
+
+/* Sections and grid */
+.section{padding:40px 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+.card h3{margin-top:0;color:var(--pink-500)}
+
+/* Contact */
+.contact-card .contact-form{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.contact-form input,.contact-form textarea{padding:12px;border-radius:12px;border:1px solid rgba(0,0,0,0.06);font-size:14px;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.4))}
+.contact-form button{align-self:flex-start}
+
+/* Footer */
+.footer{padding:18px 0;background:linear-gradient(180deg,rgba(255,244,248,0.9),#fff);border-top:1px solid rgba(0,0,0,0.03)}
+
+/* Animations */
+@keyframes float{
+  0%{transform:translateY(0) rotate(-6deg)}
+  50%{transform:translateY(-16px) rotate(-4deg)}
+  100%{transform:translateY(0) rotate(-6deg)}
+}
+@keyframes drift{
+  0%{transform:translateY(0) translateX(0)}
+  50%{transform:translateY(-40px) translateX(30px)}
+  100%{transform:translateY(0) translateX(0)}
+}
+
+/* Responsive */
+@media(max-width:980px){
+  .hero-grid{grid-template-columns:1fr;align-items:start}
+  .visual{order: -1;align-items:flex-start}
+  .grid{grid-template-columns:1fr}
+  .menu{display:none}
+}
